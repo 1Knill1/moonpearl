@@ -49,7 +49,7 @@ android {
         buildConfigField("int", "ASSET_LINK_PALETTE", assetIndex("kPalette_ArmorAndGloves").toString())
 
         ndk {
-            abiFilters += listOf("arm64-v8a", "x86_64")
+            abiFilters += listOf("arm64-v8a", "x86_64", "armeabi-v7a")
         }
         externalNativeBuild {
             cmake {
