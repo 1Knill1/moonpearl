@@ -56,5 +56,5 @@ add_library(main SHARED
 
 target_include_directories(main PRIVATE ${ZELDA3_PATCHED} ${ZELDA3_DIR})
 target_compile_definitions(main PRIVATE SYSTEM_VOLUME_MIXER_AVAILABLE=0)
-target_compile_options(main PRIVATE -O2 -Wno-unused-value -Wno-parentheses -Wno-dangling-else)
+target_compile_options(main PRIVATE -O0 -Wno-unused-value -Wno-parentheses -Wno-dangling-else)
 target_link_libraries(main PRIVATE SDL2::SDL2 log m)
