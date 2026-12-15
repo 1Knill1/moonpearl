@@ -2,6 +2,7 @@ package io.github.doutorraposo.moonpearl
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.os.Build
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.DashPathEffect
@@ -132,9 +133,14 @@ class TouchControlsView(
     }
 
     override fun onApplyWindowInsets(insets: WindowInsets): WindowInsets {
-        val cutout = insets.displayCutout
-        safeLeft = cutout?.safeInsetLeft ?: 0
-        safeRight = cutout?.safeInsetRight ?: 0
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            val cutout = insets.displayCutout
+            safeLeft = cutout?.safeInsetLeft ?: 0
+            safeRight = cutout?.safeInsetRight ?: 0
+        } else {
+            safeLeft = 0
+            safeRight = 0
+        }
         relayout(width, height)
         return super.onApplyWindowInsets(insets)
     }
